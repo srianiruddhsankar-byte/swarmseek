@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site planning — SwarmSeek</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main>
+<nav class="topnav"><b>SwarmSeek</b><a href="index.html">Home</a><a href="train.html">1 Water body training</a><a href="plan.html" class="on">2 Site planning</a><a href="sim.html">3 Simulation &amp; results</a></nav>
+    <header class="masthead">
+      <p class="kicker">Step 2 of 3</p>
+      <h1>Site planning</h1>
+      <p class="lede">
+        See how big the water body is and where agents are best launched and collected. Click the
+        map to move the drop and pickup points, and check the survey time before you run the simulation.
+      </p>
+    </header>
+
+    <section class="plan">
+      <div class="panel">
+        <header><h2>Water body map</h2><p id="planInfo"></p></header>
+        <div class="row">
+          <label class="field">Water body
+            <select id="terrain">
+              <option value="open">Open field</option>
+              <option value="sample">Sample lake</option>
+              <option value="trained">Trained water body</option>
+            </select>
+          </label>
+          <div class="field">Clicking the map places the
+            <div class="seg" id="placeSeg">
+              <button type="button" data-mode="drop" class="on">Drop point</button>
+              <button type="button" data-mode="pickup">Pickup point</button>
+            </div>
+          </div>
+        </div>
+        <canvas id="planMap" width="640" height="640" class="clickable" aria-label="Water body map. Click to place the selected point."></canvas>
+        <div class="row">
+          <button id="useRec" type="button">Use recommended sites</button>
+          <button id="swap" type="button">Swap drop and pickup</button>
+        </div>
+        <p class="hint">Dashed rings show the recommended spots when yours are elsewhere. Points snap to the nearest reachable water.</p>
+      </div>
+
+      <div class="stack">
+        <div class="panel">
+          <header><h2>Water body profile</h2><p>Sizes use the real-world scale below.</p></header>
+          <div class="tiles" id="tiles"></div>
+        </div>
+
+        <div class="panel">
+          <header><h2>Real-world scale</h2><p>Photos and maps don't carry a size, so tell SwarmSeek how big this is.</p></header>
+          <div class="row">
+            <label class="field">Map width (metres)
+              <input type="number" id="widthM" min="10" step="10" value="1000" />
+            </label>
+            <label class="field">Agent speed (m/s)
+              <input type="number" id="speedMS" min="0.1" step="0.1" value="1.5" />
+            </label>
+            <label class="field">Agents <output id="agents-out">10</output>
+              <input type="range" id="agents" min="4" max="40" value="10" />
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <header><h2>Site advice</h2><p>Recommendations, and checks on the points you chose.</p></header>
+          <ul class="advice" id="advice"></ul>
+        </div>
+
+        <div class="panel">
+          <header><h2>Estimated survey time</h2><p>How long the swarm needs to cover the whole water body.</p></header>
+          <div class="tiles">
+            <div class="tile"><span class="k">Real-world mission</span><span class="v" id="estMission">–</span><span class="s" id="estRange"></span></div>
+            <div class="tile"><span class="k">Watching at 1× playback</span><span class="v" id="estAnim">–</span><span class="s">simulation time</span></div>
+          </div>
+          <p class="hint" id="estNote"></p>
+          <a class="btn primary" href="sim.html">Continue to simulation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/plan.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Water body training — SwarmSeek</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main>
+<nav class="topnav"><b>SwarmSeek</b><a href="index.html">Home</a><a href="train.html" class="on">1 Water body training</a><a href="plan.html">2 Site planning</a><a href="sim.html">3 Simulation &amp; results</a></nav>
+    <header class="masthead">
+      <p class="kicker">Step 1 of 3</p>
+      <h1>Water body training</h1>
+      <p class="lede">Add one or more photos of the same water body. Water is found by colour, photos are combined by majority vote, and the result becomes the map for the simulation.</p>
+    </header>
+    <section class="split">
+      <div class="panel">
+        <header><h2>Photos</h2><p>Works best on top-down images where water is bluer than land.</p></header>
+        <input type="file" id="files" accept="image/*" multiple />
+        <div class="thumbs" id="thumbs"></div>
+        <label class="field">Water threshold <output id="sens-out">15</output>
+          <input type="range" id="sens" min="5" max="60" value="15" />
+        </label>
+        <p class="hint">Lower = more of the image counts as water.</p>
+        <div class="actions" style="margin-left:0">
+          <button id="clear" type="button">Clear photos</button>
+          <button id="useMap" class="btn primary" type="button" disabled>Use this map</button>
+        </div>
+      </div>
+      <div class="panel">
+        <header><h2>Rough map</h2><p id="trainInfo">Upload one or more photos to begin.</p></header>
+        <canvas id="trainMap" width="400" height="400"></canvas>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/train.js"></script>
+</body>
+</html>

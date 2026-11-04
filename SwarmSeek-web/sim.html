@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulation — SwarmSeek</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main>
+<nav class="topnav"><b>SwarmSeek</b><a href="index.html">Home</a><a href="train.html">1 Water body training</a><a href="plan.html">2 Site planning</a><a href="sim.html" class="on">3 Simulation &amp; results</a></nav>
+    <header class="masthead">
+      <p class="kicker">Step 3 of 3</p>
+      <h1>Simulation &amp; results</h1>
+      <p class="lede">
+        All three panels run the identical world and seed; they differ only in the rule each
+        agent uses to decide whether a reading is worth radioing back. Purple shading is the
+        search pattern: where agents actually went.
+      </p>
+    </header>
+
+    <section class="stats" aria-label="Mission overview">
+      <div class="stat">
+        <span class="k">Mission clock</span>
+        <span class="v" id="clock">00:00</span>
+        <span class="s" id="clockSub">Deploying</span>
+        <div class="bar"><i id="missionBar"></i></div>
+      </div>
+      <div class="stat">
+        <span class="k">Estimated mission time</span>
+        <span class="v" id="estMission">–</span>
+        <span class="s" id="estRange"></span>
+      </div>
+      <div class="stat">
+        <span class="k">Time to watch the run</span>
+        <span class="v" id="estAnim">–</span>
+        <span class="s" id="playSub"></span>
+      </div>
+      <div class="stat">
+        <span class="k">Water body</span>
+        <span class="v" id="areaV">–</span>
+        <span class="s" id="siteSub"></span>
+      </div>
+    </section>
+
+    <section class="console" aria-label="Simulation controls">
+      <fieldset>
+        <legend>Playback speed</legend>
+        <div class="seg" id="speedSeg" role="group" aria-label="Playback speed"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Real-world scale</legend>
+        <label class="field">Map width (m)
+          <input type="number" id="widthM" min="10" step="10" value="1000" />
+        </label>
+        <label class="field">Agent speed (m/s)
+          <input type="number" id="speedMS" min="0.1" step="0.1" value="1.5" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>World</legend>
+        <label class="field">
+          Terrain
+          <select id="world">
+            <option value="open" selected>Open field</option>
+            <option value="sample">Sample lake</option>
+            <option value="trained">Trained water body</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="drift" /> Drifting plume</label>
+        <label class="check"><input type="checkbox" id="pattern" checked /> Show search pattern</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Parameters</legend>
+        <label class="field">Agents <output id="n-out">10</output>
+          <input type="range" id="n" min="4" max="40" value="10" />
+        </label>
+        <label class="field">Sensor noise <output id="noise-out">0</output>
+          <input type="range" id="noise" min="0" max="1.5" step="0.1" value="0" />
+        </label>
+        <label class="field">Message loss <output id="loss-out">0</output>
+          <input type="range" id="loss" min="0" max="0.7" step="0.05" value="0" />
+        </label>
+        <label class="field">Hotspots <output id="hotspots-out">1</output>
+          <input type="range" id="hotspots" min="0" max="5" value="1" />
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button id="addSpot" class="btn primary">+ Random hotspot</button>
+        <button id="pause">Pause</button>
+        <button id="restart">Restart</button>
+        <button id="reseed">New seed</button>
+      </div>
+    </section>
+    <p id="simInfo" class="lake-status" role="status"></p>
+
+    <section class="panel-grid" id="panel-grid" aria-label="Simulation panels"></section>
+
+    <p class="legend">
+      <span><span class="swatch follower"></span>Follower agent</span>
+      <span><span class="swatch scout"></span>Scout agent</span>
+      <span><span class="swatch trace"></span>Ground searched (darker = revisited more)</span>
+      <span><span class="swatch ring"></span>True hotspot (reference only)</span>
+      <span><span class="swatch drop"></span>Drop point</span>
+      <span><span class="swatch pickup"></span>Pickup point</span>
+      <span>Warm cells are the shared map's hotspot estimate.</span>
+    </p>
+
+    <section class="results-wrap" aria-label="Mapped water body and agent routes">
+      <header class="sec-head">
+        <h2>Mapped water body and agent routes</h2>
+        <p id="routeCaption"></p>
+      </header>
+      <div class="seg" id="ruleTabs" role="group" aria-label="Communication rule"></div>
+      <div class="results">
+        <div class="panel">
+          <canvas id="routeCanvas" width="900" height="900" aria-label="Map of the water body with each agent's route"></canvas>
+        </div>
+        <div class="panel">
+          <header><h2>Agents</h2><p>Tick an agent to show its route.</p></header>
+          <div class="row">
+            <button id="showAll" type="button">Show all</button>
+            <button id="hideAll" type="button">Hide all</button>
+          </div>
+          <label class="check"><input type="checkbox" id="optHeat" checked /> Shared-map hotspot estimate</label>
+          <label class="check"><input type="checkbox" id="optTrue" checked /> True hotspots</label>
+          <div class="agents" id="agentList"></div>
+          <button id="dlPng" class="btn" type="button">Download route map (PNG)</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <header><h2>Rule comparison</h2><p>Times are real-world mission time from the scale above. The fewest messages at full coverage is highlighted.</p></header>
+        <div class="tablewrap">
+          <table class="cmp">
+            <thead>
+              <tr><th>Rule</th><th>Lake fully explored</th><th>Messages by then</th><th>Total messages</th><th>First hotspot found</th><th>Hotspots mapped</th><th>Map error</th><th>Distance swum</th></tr>
+            </thead>
+            <tbody id="cmpBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="note">
+      <p>
+        Agents leave the drop point one at a time and spread out to explore every cell of
+        the lake, then all head to the pickup point and the run stops. Swarm behaviour is
+        built in: fish spacing keeps agents from overlapping, ant-style claims stop scouts
+        retracing ground, and bee-style recruitment sends followers to the best cell on the
+        shared map.
+      </p>
+      <p>
+        Playback speed only changes how fast you watch; it doesn't change the result. Set the
+        map width and agent speed to see the run in real-world time. Set Hotspots to 0 for a lake
+        with nothing in it. "+ Random hotspot" adds one at a random reachable spot; every panel
+        then re-surveys the lake using its now-stale map. Move the drop and pickup points on the
+        Site planning page.
+      </p>
+    </footer>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "swarmseek-web",
+  "version": "0.1.0",
+  "description": "Interactive comparison of periodic, fixed-threshold, and adaptive swarm communication rules for chemical hotspot detection.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve ."
+  }
+}
